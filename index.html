@@ -104,7 +104,7 @@
           </div>
           <div class="stat-card">
             <dt>Core Security Labs</dt>
-            <dd><span class="stat-value">7</span><span class="stat-unit">labs</span></dd>
+            <dd><span class="stat-value">8</span><span class="stat-unit">labs</span></dd>
             <p>OT·ICS · Detection·SOC · Supply Chain·AI · Cloud·API</p>
           </div>
           <div class="stat-card">
@@ -126,7 +126,7 @@
       <div class="container">
         <header class="section-head">
           <p class="section-kicker">01 — CORE PROJECTS</p>
-          <h2 id="projects-title" data-i18n="projects.title">7개의 대표 프로젝트</h2>
+          <h2 id="projects-title" data-i18n="projects.title">8개의 대표 프로젝트</h2>
           <p class="section-desc" data-i18n="projects.desc">
             문제 → 해결 → 검증 수치 → 한계의 순서로 정리했습니다.
             카테고리 버튼으로 관심 영역만 추려 볼 수 있습니다. 모든 수치는 로컬 랩·시뮬레이션·합성 데이터 기준입니다.
@@ -134,13 +134,13 @@
         </header>
 
         <div class="filter-bar" role="group" aria-label="프로젝트 카테고리 필터" data-i18n-aria="projects.filter_aria">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="count">7</span></button>
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="count">8</span></button>
           <button type="button" class="filter-btn" data-filter="ot" aria-pressed="false">OT·ICS <span class="count">1</span></button>
           <button type="button" class="filter-btn" data-filter="detection" aria-pressed="false">Detection·SOC <span class="count">2</span></button>
           <button type="button" class="filter-btn" data-filter="supply" aria-pressed="false">Supply Chain·AI <span class="count">2</span></button>
-          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud·API <span class="count">2</span></button>
+          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud·API <span class="count">3</span></button>
         </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite" data-i18n="projects.filter_status">전체 7개 프로젝트를 표시 중</p>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite" data-i18n="projects.filter_status">전체 8개 프로젝트를 표시 중</p>
 
         <div class="project-grid" id="project-grid">
 
@@ -613,6 +613,77 @@
                 <span>Terraform</span><span>AWS</span><span>Azure</span><span>RDS MySQL</span><span>DMS</span><span>Site-to-Site VPN</span><span>Spring Boot</span><span>Docker</span><span>nginx</span>
               </div>
               <a class="project-link" data-i18n="common.view_github" href="https://github.com/zeldaim/multicloud-dr-petclinic" target="_blank" rel="noopener noreferrer">GitHub에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- 08 api-security-supply-chain -->
+          <article class="project-card" data-cats="cloud" data-accent="blue">
+            <div class="project-top">
+              <span class="project-index">08</span>
+              <div class="chip-row">
+                <span class="chip chip-cloud">Cloud·API</span>
+              </div>
+            </div>
+            <h3>api-security-supply-chain</h3>
+            <p class="repo-line" data-i18n="p8.repo">zeldaim/api-security-supply-chain <span class="dot-sep">·</span> Apache-2.0 <span class="dot-sep">·</span> 2026-11 팀 프로젝트 출발 · 개인 확장</p>
+            <p class="project-summary" data-i18n="p8.summary">
+              명세가 없는 서비스에서 ‘무엇이 정상 API이고 무엇으로 만들어졌나’를 CycloneDX API-BOM·SBOM으로 표준화하고,
+              사람이 승인한 기준에서 탐지 룰 자동 생성 → 행위 ML → 자동 대응까지 잇는 설계·검증 기록.
+              보안 엔지니어 팀 프로젝트(API 명세화·탐지 룰 파이프라인)에서 출발해 개인적으로 확장했습니다.
+            </p>
+
+            <div class="ps-grid">
+              <div class="ps-block" data-i18n="p8.problem">
+                <span class="ps-label">문제</span>
+                <p>방화벽·WAF·API 게이트웨이는 알고 있는 API만 전제로 동작합니다. 명세에 없는 Shadow API·버려졌는데 살아 있는 Zombie API와 그 API가 실제로 닿는 취약 부품은 아무도 모르고, 명세 밖 호출을 무조건 악성으로 보면 오탐이 쏟아집니다.</p>
+              </div>
+              <div class="ps-block" data-i18n="p8.solution">
+                <span class="ps-label">해결</span>
+                <p>소스·방화벽 설정·로그·스캔 4출처를 합친 인벤토리 → 사람 승인 → CycloneDX 1.6 API-BOM·OpenAPI 허용 목록. 명세에서 명세 밖 호출 단계 룰(L1~L3)을 자동 생성해 실제 <code>wazuh-logtest</code>로 검증하고, 오프스펙 우선순위를 Wazuh 레벨로 반영(87/87). SBOM(Syft)·VEX·정적 도달성으로 엔드포인트별 닿는 CVE를 계산. Wazuh → Event-Driven Ansible → Ansible로 nftables 차단(60분 뒤 자동 해제)·BOLA 계정 정지. 느린 BOLA는 IP×5분 창 특징 13개 IsolationForest로 보완. 이미지는 cosign keyless 서명·SLSA 출처를 Kyverno 1.20 admission에서 검증.</p>
+              </div>
+            </div>
+
+            <div class="metric-grid" data-i18n="p8.metrics">
+              <div class="metric">
+                <span class="metric-value">116/118</span>
+                <span class="metric-label">처음 보는 앱 DVRA Shadow API 룰 (실제 Wazuh 4.14.6) · 탐색 15/15 · 정상 2/355</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">309/403</span>
+                <span class="metric-label">고유 CVE 중 어떤 엔드포인트에서도 닿지 않음 (77% · 팀 웹 정적 도달성)</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">210/210</span>
+                <span class="metric-label">느린 BOLA 탐지(LOF) · 빈도 룰 전부 미탐 · 정상 오탐 52/356 (14.6%)</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">2.9초 / 8.2초</span>
+                <span class="metric-label">실시간 자동 차단 — 명세 밖 탐색 / 명세 안 BOLA (합성 트래픽 · 2026-11-19)</span>
+              </div>
+            </div>
+
+            <ul class="result-list" data-i18n="p8.results">
+              <li><strong>처음 보는 앱에서의 룰</strong> VAmPI v2 실패(48/49 중단·탐색 9/15) → v2.1 52/52·14/15·정상 0/362 → DVRA 설정만으로 116/118·탐색 15/15·정상 2/355 → 명세 없는 spring-petclinic은 Spring 추출기로 경로 17/17·actuator 13/13, 룰 56/57·탐색 15/15·정상 0/542</li>
+              <li><strong>스스로 정정한 기록</strong> 배포된 BOLA 룰이 거꾸로 동작(403 차단·성공 200 열거 미탐)해 <code>wazuh-logtest</code>로 수정, “ML 오탐 0/65” 주장은 출발지 단위 분할 후 10~15%로 정정, BOLA만 보면 임계값 룰이 LOF와 맞먹는다는 것도 그대로 기록(205/210·오탐 0/356)</li>
+              <li><strong>공급망 무결성</strong> cosign keyless 서명·Syft SBOM 증명·SLSA 출처 → Kyverno 1.20 ImageValidatingPolicy(CEL): 우리 CI 서명 이미지 허용(A), 미서명 nginx 거부(B), 다른 신원이 서명한 Chainguard cosign도 거부(C), 태그를 검증한 digest로 고정</li>
+            </ul>
+
+            <div class="limit-box" data-i18n="p8.limit">
+              <strong>한계 · 범위 고지</strong>
+              설계·검증 기록이고 코드는 원본에서 골라 옮긴 사본이라 대부분 그대로는 돌지 않습니다(경로가 원본 구조 기준, 팀 웹 소스 미포함).
+              새 clone으로 재현을 확인한 것은 api-defense-lab(Shadow 룰·행위 ML·자동 차단·채점)과 ml_detection의 빈도룰·LOF·임계값 수치뿐입니다.
+              팀 웹·Wazuh·Dependency-Track·EDA 전체 흐름은 교육과정 종료로 환경이 없어 화면·영상·결과 파일로만 남았고, SBOM/API-BOM/룰 자동화는 비공개 작업 저장소의 GitHub Actions(매일 05:30 KST)에서 돌며 이 저장소의 사본은 여기서 실행되지 않습니다.
+              정상 트래픽은 스크립트와 공개 데이터 재생이라 실제 서비스 오탐률은 모릅니다. 행위 단위가 출발지 IP라 여러 IP로 나눈 공격은 탐지 0%이고, 도달성 분석은 PHP 라우팅에 맞춘 정적 분석(런타임 로드 라이브러리는 다음 목표)입니다.
+              확인한 앱은 팀 웹·crAPI·VAmPI·DVRA·spring-petclinic 다섯이며 공격은 같은 생성기로 앱마다 1~2회라 통계적으로 강한 주장은 아닙니다. DVRA ML 평가 게이트는 근소 실패(정상 49창 &lt; 50 · 오탐 4.1%)로 기준을 낮추지 않고 기록했습니다.
+              검증용 nginx는 출발지를 <code>X-Client-IP</code> 헤더로 믿어 운영에 쓰면 안 됩니다. 이미지 서명은 레포·워크플로 자체 오염과 서명된 이미지 안의 취약점은 막지 못하고, Kubernetes 밖(<code>docker run</code>)에는 문지기가 없습니다.
+              직접 작성한 코드·문서만 Apache-2.0이고 팀 시연 영상·포스터는 제외입니다.
+            </div>
+
+            <div class="project-foot">
+              <div class="tag-row">
+                <span>CycloneDX API-BOM</span><span>SBOM·VEX</span><span>Reachability</span><span>Wazuh</span><span>Event-Driven Ansible</span><span>IsolationForest</span><span>Kyverno</span><span>cosign·SLSA</span><span>GitHub Actions</span>
+              </div>
+              <a class="project-link" data-i18n="common.view_github" href="https://github.com/zeldaim/api-security-supply-chain" target="_blank" rel="noopener noreferrer">GitHub에서 보기 <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
