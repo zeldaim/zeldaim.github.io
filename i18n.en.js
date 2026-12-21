@@ -8,7 +8,7 @@ window.PORTFOLIO_I18N_EN = {
   "nav.stack": "Stack",
   "nav.background": "Background",
   "hero.title": "From hardware and RTUs to kernels, SIEM, and the supply chain,<br>\n            <span class=\"accent-text\">I break and measure</span> before I design the defense.",
-  "hero.lead": "A 40s security career switcher with a hardware background: 831 hours of semiconductor design training at KAIST IDEC.\n            I built OT/ICS, detection engineering, supply chain, API, multi-cloud DR, and AI/RAG security labs myself,\n            and <strong>documented the verification scope and limitations alongside every number</strong>.\n            I do not present simulations or synthetic data as real plant performance.",
+  "hero.lead": "A security career switcher with a hardware background: 831 hours of semiconductor design training at KAIST IDEC.\n            I built OT/ICS, detection engineering, supply chain, API, multi-cloud DR, and AI/RAG security labs myself,\n            and <strong>documented the verification scope and limitations alongside every number</strong>.\n            I do not present simulations or synthetic data as real plant performance.",
   "hero.cta": "View Core Projects",
   "hero.points_aria": "Core principles",
   "hero.points":
