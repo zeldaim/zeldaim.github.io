@@ -50,7 +50,7 @@
           </h1>
           <p class="hero-lead">
             KAIST IDEC 반도체 설계 831시간의 하드웨어 배경을 가진 40대 보안 전환자입니다.
-            OT/ICS, 탐지 엔지니어링, 공급망, API, AI/RAG 보안 랩을 직접 구성하고,
+            OT/ICS, 탐지 엔지니어링, 공급망, API, 멀티클라우드 DR, AI/RAG 보안 랩을 직접 구성하고,
             <strong>모든 수치에 검증 범위와 한계를 함께</strong> 기록했습니다.
             시뮬레이션과 합성 데이터를 실제 설비 성능처럼 말하지 않습니다.
           </p>
@@ -99,7 +99,7 @@
           </div>
           <div class="stat-card">
             <dt>Core Security Labs</dt>
-            <dd><span class="stat-value">6</span><span class="stat-unit">labs</span></dd>
+            <dd><span class="stat-value">7</span><span class="stat-unit">labs</span></dd>
             <p>OT·ICS · Detection·SOC · Supply Chain·AI · Cloud·API</p>
           </div>
           <div class="stat-card">
@@ -121,7 +121,7 @@
       <div class="container">
         <header class="section-head">
           <p class="section-kicker">01 — CORE PROJECTS</p>
-          <h2 id="projects-title">6개의 대표 프로젝트</h2>
+          <h2 id="projects-title">7개의 대표 프로젝트</h2>
           <p class="section-desc">
             문제 → 해결 → 검증 수치 → 한계의 순서로 정리했습니다.
             카테고리 버튼으로 관심 영역만 추려 볼 수 있습니다. 모든 수치는 로컬 랩·시뮬레이션·합성 데이터 기준입니다.
@@ -129,13 +129,13 @@
         </header>
 
         <div class="filter-bar" role="group" aria-label="프로젝트 카테고리 필터">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="count">6</span></button>
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="count">7</span></button>
           <button type="button" class="filter-btn" data-filter="ot" aria-pressed="false">OT·ICS <span class="count">1</span></button>
           <button type="button" class="filter-btn" data-filter="detection" aria-pressed="false">Detection·SOC <span class="count">2</span></button>
           <button type="button" class="filter-btn" data-filter="supply" aria-pressed="false">Supply Chain·AI <span class="count">2</span></button>
-          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud·API <span class="count">1</span></button>
+          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud·API <span class="count">2</span></button>
         </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite">전체 6개 프로젝트를 표시 중</p>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">전체 7개 프로젝트를 표시 중</p>
 
         <div class="project-grid" id="project-grid">
 
@@ -542,6 +542,76 @@
             </div>
           </article>
 
+          <!-- 07 multicloud-dr-petclinic -->
+          <article class="project-card" data-cats="cloud" data-accent="blue">
+            <div class="project-top">
+              <span class="project-index">07</span>
+              <div class="chip-row">
+                <span class="chip chip-cloud">Cloud·API</span>
+              </div>
+            </div>
+            <h3>multicloud-dr-petclinic</h3>
+            <p class="repo-line">zeldaim/multicloud-dr-petclinic <span class="dot-sep">·</span> 2025-12 팀 프로젝트 <span class="dot-sep">·</span> 2026-11 개인 재검증</p>
+            <p class="project-summary">
+              AWS를 주 사이트, Azure를 재해 복구(DR) 사이트로 두고 Spring PetClinic 서비스를 이어 가는 멀티클라우드 DR.
+              클라우드 계정·비용 없이 로컬 Docker로 전환 절차를 다시 만들고 RTO·RPO를 실제로 쟀습니다.
+            </p>
+
+            <div class="ps-grid">
+              <div class="ps-block">
+                <span class="ps-label">문제</span>
+                <p>AWS 한 곳에서 장애가 나면 서비스가 멈춥니다. 두 클라우드를 Site-to-Site VPN으로 잇고 RDS MySQL을 Azure MySQL로 복제해, DB 승격과 앱 전환까지 사람 손 없이 이어지는 절차와 인프라 코드가 실제로 성립하는지 확인해야 했습니다.</p>
+              </div>
+              <div class="ps-block">
+                <span class="ps-label">해결</span>
+                <p>Terraform으로 AWS(2 AZ VPC, Site-to-Site VPN, Route 53 Resolver, RDS MySQL binlog ROW·GTID)와 Azure(VNet, VPN Gateway, Private DNS Resolver, MySQL Flexible Server GTID ON)를 구성. DMS full load+CDC 복제, Spring <code>aws</code>/<code>azure</code> 프로필과 DR 배너, 로컬 <code>failover.sh</code> 자동 전환(헬스체크 → DB 승격 → DR 앱 기동), <code>terraform test</code>+mock·Trivy·Checkov·최소권한 검증기.</p>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <div class="metric">
+                <span class="metric-value">18.7초</span>
+                <span class="metric-label">로컬 RTO (재실행 20.8·25.2·30.6초 · 감지 4.8초 + DB 승격 4.9초)</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">0건</span>
+                <span class="metric-label">RPO / 성공 응답 105건 · 전환 중 실패 쓰기 27/132건</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">4/4 + 4/4</span>
+                <span class="metric-label">terraform test AWS·Azure 통과 (음성 시험 각 1건 실패 확인)</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">ERROR 0</span>
+                <span class="metric-label">최소권한 검증기 동작 43개 대조 · Checkov 평소 역할 지적 0건</span>
+              </div>
+            </div>
+
+            <ul class="result-list">
+              <li><strong>로컬 재현에서 찾은 것</strong> <code>aws</code> 프로필만으로는 빈 DB에서 앱 미기동(H2 스키마 → <code>mysql,aws</code>), 복제만으로는 DMS 대체 불가(full load → CDC 순서), nginx Host 헤더 누락으로 302가 오류</li>
+              <li><strong>인프라 코드 점검</strong> terraform validate AWS·Azure 통과, Trivy HIGH·CRITICAL 11건 — SSH <code>0.0.0.0/0</code>·<code>*</code> 개방, Azure MySQL <code>require_secure_transport=OFF</code>, DB 이름 불일치</li>
+              <li><strong>최소 권한 재설계</strong> 관리 서버 <code>AdministratorAccess</code> → 평소 역할(SSM <code>/petclinic/*</code> 읽기·조회)과 배포 역할(eksctl 공식 최소 정책, 임시 키 1시간) 분리, test 4/4·음성 2건</li>
+              <li><strong>앱 설정 점검</strong> Actuator 전체 노출(<code>*</code>), DR DB <code>ddl-auto=update</code>, 기동마다 <code>sql.init</code> 실행 — 원래 기록 보존을 위해 코드는 두고 운영용 설정만 문서화</li>
+            </ul>
+
+            <div class="limit-box">
+              <strong>한계 · 범위 고지</strong>
+              로컬 Docker 전환이라 클라우드 값이 아닙니다(DNS TTL·클라우드 간 지연·DMS 복제 지연 미재현, 장애는 컨테이너 정지 한 종류, failback 자동화 없음).
+              DMS 작업·ALB·CloudFront·Route 53 장애 조치는 콘솔 구성이라 코드가 없습니다.
+              Terraform 시험은 mock으로 설정 값만 보며 VPN 터널 연결·실제 복제·API 할당량은 증명하지 못합니다.
+              원래 프로젝트는 2025-12 팀 프로젝트(인프라 전반·DR 구성 담당)이고 앱은 Spring PetClinic 공식 샘플(Apache-2.0) 기반입니다.
+              최소권한은 대체안의 정책 문서 시험만 마쳤고 실제 계정 확인은 남아 있습니다.
+            </div>
+
+            <div class="project-foot">
+              <div class="tag-row">
+                <span>Terraform</span><span>AWS</span><span>Azure</span><span>RDS MySQL</span><span>DMS</span><span>Site-to-Site VPN</span><span>Spring Boot</span><span>Docker</span><span>nginx</span>
+              </div>
+              <a class="project-link" href="https://github.com/zeldaim/multicloud-dr-petclinic" target="_blank" rel="noopener noreferrer">GitHub에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+
         </div>
 
         <p class="filter-empty" id="filter-empty" hidden>해당 카테고리의 프로젝트가 없습니다.</p>
@@ -810,8 +880,8 @@
           </article>
 
           <article class="edu-card">
-            <div class="edu-top"><span class="edu-period">2026.07 – 08</span><span class="edu-kind">부트캠프</span></div>
-            <h3>새싹(SeSAC) 부트캠프 · 리눅스 인프라 프로젝트</h3>
+            <div class="edu-top"><span class="edu-period">2026.07 – 08</span><span class="edu-kind">개인 프로젝트</span></div>
+            <h3>리눅스 인프라 로드맵 (개인 프로젝트)</h3>
             <p>가상 사내망 <code>zen.local</code> 13단계 로드맵: BIND9 DNS, Apache·Nginx, NFS+SELinux+ACL, MariaDB, FreeIPA(IdM), Squid, HAProxy+Keepalived, DR(RTO/RPO), Ansible, Terraform, k3s. SELinux denial 해결 로그·Kerberos 흐름 분석·RTO/RPO 표를 면접용 산출물로 정리.</p>
           </article>
 

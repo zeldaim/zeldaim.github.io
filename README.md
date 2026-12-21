@@ -7,7 +7,7 @@ GitHub Pages(`https://zeldaim.github.io`)에 그대로 올릴 수 있는 무료 
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 전체 페이지 (Hero · 핵심 지표 · 대표 프로젝트 6개 · 트러블슈팅 6건 · 계층별 방어 스택 · 교육·활동 · 연락) |
+| `index.html` | 전체 페이지 (Hero · 핵심 지표 · 대표 프로젝트 7개 · 트러블슈팅 6건 · 계층별 방어 스택 · 교육·활동 · 연락) |
 | `styles.css` | 모던 다크/네이비 테마, 반응형(데스크톱·태블릿·모바일), 인쇄용 스타일 |
 | `script.js` | 프로젝트 카테고리 필터, 현재 섹션 내비게이션 하이라이트 (JS 없이도 모든 내용 표시) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 서빙 |
@@ -15,10 +15,10 @@ GitHub Pages(`https://zeldaim.github.io`)에 그대로 올릴 수 있는 무료 
 ## 로컬 검증 결과 (2026-12-21)
 
 - `python3 -m http.server 8765 --directory portfolio-site` 로 띄운 뒤 Chromium(Playwright)으로 확인 후 서버 종료.
-- 데스크톱 1440×950: HTTP 200 · 가로 스크롤 없음(`scrollWidth=1440`) · 문서 높이 10,682px · 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0.
+- 데스크톱 1440×950: HTTP 200 · 가로 스크롤 없음(`scrollWidth=1440`) · 문서 높이 12,101px · 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0.
 - 모바일 390×844(2x, 모바일 UA): HTTP 200 · 가로 넘침 0(`scrollWidth=390`) · 콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0.
-- 카테고리 필터: `All 6 / OT·ICS 1 / Detection·SOC 2 / Supply Chain·AI 2 / Cloud·API 1`이 정확히 일치하고 `aria-pressed`·상태 문구가 갱신됨.
-- 외부 링크 26개, 내부 앵커 누락 0, 중복 `id` 0. 개인정보(전화·이메일·Notion URL) 미포함, 연락은 GitHub·Substack 링크만 노출.
+- 카테고리 필터: `All 7 / OT·ICS 1 / Detection·SOC 2 / Supply Chain·AI 2 / Cloud·API 2`가 정확히 일치하고 `aria-pressed`·상태 문구가 갱신됨. Cloud·API 필터에서 `api-defense-lab`과 `multicloud-dr-petclinic` 2개가 표시됨.
+- 외부 링크 27개, 내부 앵커 누락 0, 중복 `id` 0. 개인정보(전화·이메일·Notion URL) 미포함, 연락은 GitHub·Substack 링크만 노출.
 
 ## 로컬 미리보기
 
