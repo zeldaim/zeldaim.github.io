@@ -100,6 +100,9 @@
   var langButtons = Array.prototype.slice.call(
     document.querySelectorAll(".lang-btn[data-lang]")
   );
+  var demoLinks = Array.prototype.slice.call(
+    document.querySelectorAll("[data-demo-link]")
+  );
   var metaDescription = document.querySelector('meta[name="description"]');
   var metaOgDescription = document.querySelector('meta[property="og:description"]');
 
@@ -158,6 +161,10 @@
       var active = btn.getAttribute("data-lang") === currentLang;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    demoLinks.forEach(function (a) {
+      a.setAttribute("href", en ? "rtu-demo/?lang=en" : "rtu-demo/");
     });
 
     renderFilterStatus();

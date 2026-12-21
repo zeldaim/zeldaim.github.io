@@ -11,7 +11,8 @@ GitHub Pages(`https://zeldaim.github.io`)에 그대로 올릴 수 있는 무료 
 | `index.html` | 전체 페이지 (Hero · 핵심 지표 · 대표 프로젝트 7개 · 트러블슈팅 6건 · 계층별 방어 스택 · 교육·활동 · 연락) |
 | `styles.css` | 모던 다크/네이비 테마, 반응형(데스크톱·태블릿·모바일), 인쇄용 스타일 |
 | `i18n.en.js` | 전체 섹션의 영문 번역 사전(`window.PORTFOLIO_I18N_EN`, `data-i18n` 키 기반) |
-| `script.js` | 프로젝트 카테고리 필터(현재 언어에 맞는 상태 문구), 현재 섹션 내비게이션 하이라이트, `KR / EN` 전환(`?lang=en` 지원, `html lang`·`title`·필터 문구 동시 갱신) (JS 없이도 모든 내용 표시) |
+| `script.js` | 프로젝트 카테고리 필터(현재 언어에 맞는 상태 문구), 현재 섹션 내비게이션 하이라이트, `KR / EN` 전환(`?lang=en` 지원, `html lang`·`title`·필터 문구 동시 갱신, 01 카드 라이브 데모 링크의 `?lang=en` 연동) (JS 없이도 모든 내용 표시) |
+| `rtu-demo/` | `reservoir-rtu-lab` 인터랙티브 라이브 데모 (`index.html`·`demo.css`·`demo.js`, 100% 클라이언트 JS, 백엔드 없음, KR/EN) — RTU 상태 패널과 6개 공격·방어 시나리오, 이벤트 로그 |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 없이 정적 파일 그대로 서빙 |
 
 ## 로컬 검증 결과 (2026-12-21)
@@ -33,7 +34,7 @@ python3 -m http.server 8765 --directory portfolio-site
 ## GitHub Pages 배포
 
 `zeldaim/zeldaim.github.io` 저장소의 `main` 브랜치 루트에 배포되어 `https://zeldaim.github.io`에서 열립니다.
-배포 파일은 `index.html`, `styles.css`, `i18n.en.js`, `script.js`, `.nojekyll`, `README.md`입니다.
+배포 파일은 `index.html`, `styles.css`, `i18n.en.js`, `script.js`, `.nojekyll`, `README.md`, `rtu-demo/`입니다.
 
 ### 확인할 것
 

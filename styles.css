@@ -996,9 +996,25 @@ img {
   border-bottom-color: rgba(79, 209, 197, 0.7);
 }
 
+.project-link-demo {
+  color: #04211f;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.project-link-demo:hover {
+  color: #04211f;
+  background: #6fe0d5;
+  border-bottom-color: transparent;
+}
+
 .link-pair {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
 }
 
 /* =================== TROUBLESHOOTING =================== */
