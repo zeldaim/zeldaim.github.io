@@ -23,6 +23,7 @@ GitHub Pages(`https://zeldaim.github.io`)에 그대로 올릴 수 있는 무료 
 - 카테고리 필터: `All 7 / OT·ICS 1 / Detection·SOC 2 / Supply Chain·AI 2 / Cloud·API 2`가 정확히 일치하고 `aria-pressed`·상태 문구가 갱신됨. Cloud·API 필터에서 `api-defense-lab`과 `multicloud-dr-petclinic` 2개가 표시됨.
 - 외부 링크 27개, 내부 앵커 누락 0, 중복 `id` 0. 개인정보(전화·이메일·Notion URL) 미포함, 연락은 GitHub·Substack 링크만 노출.
 - KR/EN 전환(2026-12-21 추가): 데스크톱 1440×950·모바일 390×844 모두 KR/EN 양쪽에서 가로 넘침 0 · 콘솔 오류 0 · 필터 클릭 정상(`Showing all 7 projects` / `Showing 2 projects in Cloud·API` / `Showing 1 project in OT·ICS`), 영문 모드에서 한글 잔존 0(`html lang="en"`, `<title>`·meta description 갱신).
+- `soc-detection-notes` `b5d66dd` 반영 재검증(2026-12-21 18:39 KST, `?v=4`): KR/EN × 데스크톱 1440×950·모바일 390×844 모두 HTTP 200 · 가로 넘침 0 · 콘솔·페이지 오류 0 · 실패 요청 0 · 금지어(`새싹/SeSAC/부트캠프`) 0 · EN 모드 한글 0. 카드 03은 `19` 룰 · `12/18 → 25/26` · `1,268건 대조` · `0/19` 지표와 결과 5항목으로 갱신됨.
 
 ## 로컬 미리보기
 
@@ -40,7 +41,7 @@ python3 -m http.server 8765 --directory portfolio-site
 
 - **연락처 비노출:** 공개 이메일·전화번호는 노출하지 않으며, 연락은 `#contact` 섹션의 GitHub 프로필·Substack 링크만 사용합니다.
 - **개인정보 비노출:** 전화번호·개인 이메일·Notion 페이지 URL은 넣지 않았습니다.
-- **수치 기준일:** 2026-12-21 (KST). `soc-detection-notes`는 같은 날 11:16 KST 커밋(`cffd542`) 기준, `airgap-rag-lab`·`wazuh-slack-alertbot`의 MIT 라이선스는 2026-12-21 추가분을 반영했습니다.
+- **수치 기준일:** 2026-12-21 (KST). `soc-detection-notes`는 같은 날 18:34 KST 커밋(`b5d66dd`) 기준(19개 ATT&CK 룰, 공개 실로그 25/26, EXP-05 빈틈 4개 보강 + T1036.003 추가), `airgap-rag-lab`·`wazuh-slack-alertbot`의 MIT 라이선스는 2026-12-21 추가분을 반영했습니다.
 - **외부 의존성:** Google Fonts(Noto Sans KR · JetBrains Mono)만 CDN으로 불러오며, 차단 환경에서도 시스템 글꼴로 정상 렌더링됩니다.
 
 ## 콘텐츠 원칙
